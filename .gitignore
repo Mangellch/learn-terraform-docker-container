@@ -1,0 +1,34 @@
+# Terraform cache (NUNCA subir)
+.terraform/
+
+# State files (pueden tener secretos)
+*.tfstate
+*.tfstate.*
+
+# Crash logs
+crash.log
+crash.*.log
+
+# Variables sensibles
+*.tfvars
+*.tfvars.json
+
+# Override files (local-only configs)
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Lock file de ejecución
+.terraform.tfstate.lock.info
+
+# CLI config files
+.terraformrc
+terraform.rc
+
+# Opcional: ignorar planes
+# *tfplan*
+
+# IMPORTANTE:
+# Mantener este archivo en el repo (NO ignorarlo)
+!.terraform.lock.hcl
