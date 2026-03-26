@@ -8,8 +8,8 @@ terraform {
 }
 
 provider "azurerm" {
-    features {}
-    subscription_id = "97b650b0-a5a1-4361-b9a5-81a4fb2656ea"
+  features {}
+  subscription_id = "97b650b0-a5a1-4361-b9a5-81a4fb2656ea"
 }
 
 resource "azurerm_resource_group" "rg" {
@@ -19,11 +19,11 @@ resource "azurerm_resource_group" "rg" {
 
 
 resource "azurerm_storage_account" "storage_account" {
-  name                     = "maridevstorage"
-  resource_group_name      = azurerm_resource_group.rg.name
-  location                 = azurerm_resource_group.rg.location
-  account_tier             = "Standard"
-  account_replication_type = "GRS"
+  name                          = "maridevstorage"
+  resource_group_name           = azurerm_resource_group.rg.name
+  location                      = azurerm_resource_group.rg.location
+  account_tier                  = "Standard"
+  account_replication_type      = "GRS"
   public_network_access_enabled = false
 
   tags = {
@@ -32,6 +32,6 @@ resource "azurerm_storage_account" "storage_account" {
 }
 
 output "cadena_conexion" {
-  value = azurerm_storage_account.storage_account.primary_connection_string
-  sensitive = true 
+  value     = azurerm_storage_account.storage_account.primary_connection_string
+  sensitive = true
 }
